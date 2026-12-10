@@ -7,7 +7,7 @@
 <meta name="description" content="Räkna ut ungefär vad förskolan kostar per månad i Linköpings kommun, med 2026 års avgifter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#EDF2EF;
@@ -23,10 +23,12 @@
     --radius-lg:22px;
     --radius-sm:10px;
     --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --body:"Figtree", "Segoe UI", system-ui, sans-serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
+  body{overflow-x:clip}
+  img,table{max-width:100%}
   body{
     margin:0;background:var(--bg);color:var(--ink);
     font-family:var(--body);font-size:17px;line-height:1.55;
@@ -54,15 +56,18 @@
     font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;
     color:var(--surface);background:var(--blue);border-radius:8px;padding:8px 10px;flex:none;
   }
-  .notice p{margin:0}
+  .notice p{margin:0;min-width:0}
+  @media (max-width:420px){.notice{flex-direction:column;gap:10px}}
   .notice strong{display:block}
 
   /* Layout */
+  .grid > *,.fields > *,.kid-row > *{min-width:0}
   .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
   @media (max-width:880px){.grid{grid-template-columns:1fr}}
 
   form{display:flex;flex-direction:column;gap:22px}
   .panel{background:var(--surface);border-radius:var(--radius-lg);padding:24px 24px 26px;border:1px solid var(--line)}
+  @media (max-width:480px){.wrap{padding-inline:16px}.panel{padding:20px 16px 22px}.kid{padding:14px 12px}.vest-top{padding:20px 18px 16px}.vest-body{padding:16px 18px 20px}}
   h2{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.01em;margin:0 0 4px}
   .hint{margin:0 0 18px;color:var(--muted);font-size:.95rem}
 
@@ -74,6 +79,12 @@
     width:100%;font:inherit;color:var(--ink);background:#F7FAF8;
     border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:11px 12px;min-height:48px;
   }
+  input[type="date"],input[type="month"]{
+    -webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;
+  }
+  input::-webkit-date-and-time-value{text-align:left;margin:0}
+  input::-webkit-datetime-edit{padding:0}
+  select{max-width:100%;text-overflow:ellipsis}
   input:focus,select:focus{border-color:var(--blue);background:#fff}
   .money{position:relative}
   .money input{padding-right:46px;text-align:right}
@@ -87,7 +98,7 @@
   .kids{display:flex;flex-direction:column;gap:14px}
   .kid{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:#FBFCFB}
   .kid-row{display:grid;grid-template-columns:1.1fr 1fr 1.5fr auto;gap:12px;align-items:start}
-  @media (max-width:680px){.kid-row{grid-template-columns:1fr 1fr}.kid-row .place{grid-column:1/-1}.kid-row .rm-wrap{grid-column:1/-1}.kid-row .rm-wrap label{display:none}}
+  @media (max-width:680px){.kid-row{grid-template-columns:1fr;gap:14px}.kid-row .place{grid-column:1/-1}.kid-row .rm-wrap{grid-column:1/-1}.kid-row .rm-wrap label{display:none}}
   .rm{
     font:inherit;font-size:.9rem;background:none;border:1.5px solid var(--line);color:var(--muted);
     border-radius:var(--radius-sm);min-height:48px;padding:0 14px;cursor:pointer;
@@ -130,7 +141,7 @@
   .lines{list-style:none;margin:0;padding:0}
   .lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(22,38,58,.18)}
   .lines li:last-child{border-bottom:none}
-  .lines .who{min-width:0}
+  .lines .who{min-width:0;overflow-wrap:anywhere}
   .lines .who span{display:block;font-size:.85rem;opacity:.8}
   .lines .amt{font-weight:700;white-space:nowrap}
   .empty{margin:0;font-size:.95rem}
@@ -151,12 +162,16 @@
   @media (max-width:880px){.bar.show:not(.away){display:flex}body{padding-bottom:84px}}
 
   /* Info */
-  .info{padding:8px 0 56px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .info{padding-block:8px 56px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
   @media (max-width:880px){.info{grid-template-columns:1fr}}
   .info h2{margin-bottom:12px}
   table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--surface);border-radius:var(--radius-sm);overflow:hidden}
   caption{text-align:left;font-weight:700;padding:0 0 8px}
-  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  td .p{display:block;font-weight:700;white-space:nowrap}
+  td .m{display:block;font-size:.86em;color:var(--muted);white-space:nowrap}
+  .tablewrap{overflow-x:auto;border-radius:var(--radius-sm)}
+  @media (max-width:480px){table{font-size:.88rem}th,td{padding:8px 7px}}
   th:first-child,td:first-child{text-align:left}
   thead th{background:#DCE6E1;font-weight:700}
   .tables{display:flex;flex-direction:column;gap:22px}
@@ -227,7 +242,7 @@
 
     <section class="panel" aria-labelledby="h-kids">
       <h2 id="h-kids">Barn med plats</h2>
-      <p class="hint">Ta med alla barn i hushållet som har plats i förskola eller fritidshem. Det yngsta barnet räknas som barn 1 och betalar mest.</p>
+      <p class="hint">Ta med alla barn i hushållet som har plats i förskola eller fritidshem. Det yngsta barnet räknas som barn 1 och betalar mest. Välj allmän förskola om barnet (3–5 år) bara går 4 timmar per dag under terminerna.</p>
       <div class="kids" id="kids"></div>
       <button type="button" class="add" id="addKid">Lägg till barn</button>
     </section>
@@ -260,16 +275,16 @@
   <div>
     <h2>Avgifter 2026</h2>
     <div class="tables">
-      <table>
+      <div class="tablewrap"><table>
         <caption>Vanlig förskoleplats</caption>
         <thead><tr><th scope="col">Barn</th><th scope="col">1–2 år</th><th scope="col">3–5 år</th></tr></thead>
         <tbody id="t1"></tbody>
-      </table>
-      <table>
+      </table></div>
+      <div class="tablewrap"><table>
         <caption>Plats under föräldraledighet eller arbetslöshet</caption>
         <thead><tr><th scope="col">Barn</th><th scope="col">1–2 år</th><th scope="col">3–5 år</th></tr></thead>
         <tbody id="t2"></tbody>
-      </table>
+      </table></div>
     </div>
   </div>
   <div>
@@ -310,13 +325,13 @@
   const PLACES = [
     ["", "Välj placering"],
     ["forskola", "Förskola"],
-    ["ledig", "Förskola, föräldraledig eller arbetssökande"],
-    ["allman", "Allmän förskola, 4 tim/dag (avgiftsfri)"],
+    ["ledig", "Arbetslös/föräldraledig"],
+    ["allman", "Allmän förskola (avgiftsfri)"],
     ["fritids", "Fritidshem"]
   ];
 
-  const kr = n => new Intl.NumberFormat("sv-SE").format(Math.round(n)) + " kr";
-  const pctTxt = p => (p * 100).toLocaleString("sv-SE", {maximumFractionDigits: 2}) + " %";
+  const kr = n => new Intl.NumberFormat("sv-SE").format(Math.round(n)) + "\u00a0kr";
+  const pctTxt = p => (p * 100).toLocaleString("sv-SE", {maximumFractionDigits: 2}) + "\u00a0%";
   const num = el => {
     const v = parseFloat(String(el.value).replace(/\s/g, "").replace(",", "."));
     return isFinite(v) && v > 0 ? v : 0;
@@ -452,10 +467,10 @@
   }
 
   // Tabeller
-  const row = (n, a, b) => `<tr><td>Barn ${n}${n === 1 ? " (yngsta)" : ""}</td><td>${a}</td><td>${b}</td></tr>`;
-  const cell = p => p ? `${pctTxt(p)}, högst ${kr(maxFor(p))}` : "0 kr";
+  const row = (n, a, b) => `<tr><td>Barn ${n}${n === 1 ? "<br><span class=\"m\" style=\"display:inline\">yngsta</span>" : ""}</td><td>${a}</td><td>${b}</td></tr>`;
+  const cell = p => p ? `<span class="p">${pctTxt(p)}</span><span class="m">högst ${kr(maxFor(p))}</span>` : `<span class="p">0 kr</span>`;
   const table = (k1, k2) => [0, 1, 2].map(i => row(i + 1, cell(RULES.pct[k1][i]), cell(RULES.pct[k2][i]))).join("")
-    + row(4, "0 kr", "0 kr").replace("Barn 4", "Barn 4 och fler");
+    + row(4, cell(0), cell(0)).replace("Barn 4", "Barn 4+");
   document.getElementById("t1").innerHTML = table("forskola-1-2", "forskola-3-5");
   document.getElementById("t2").innerHTML = table("ledig-1-2", "ledig-3-5");
 
